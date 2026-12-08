@@ -24,6 +24,30 @@
           "value": "这一恒等式以同下标的 Jacobsthal 数求出整个 Laurent 系数行的交错和，并给出精确的最近整数表达式。"
         }
       },
+      "review": {
+        "boundary_cases": "The row n=1 and indices k=0 and k=B_n are included. Negative outer indices are included and j=-(n+1) supplies the constant term. The arguments 2^n/3 never tie.",
+        "correspondence": {
+          "conclusion": "The negative alternating sum equals both twice the rounded rational value and twice the Jacobsthal number via the two consecutive equalities.",
+          "correspondence": "The target represents positive integer rows as n : ℕ with 1 ≤ n. It computes the literal coefficients with integer outer index and exponent in ℚ((x)), sets the range to B_n+1, and makes the two equalities a conjunction in ℚ.",
+          "definitions": "T(n,k) is the coefficient of x^(-k) of the coefficientwise bilateral Laurent series, B_n is the square of floor((n+1)/2), round acts on rationals, and J is offset-zero A001045.",
+          "hypotheses": "Each row index is a positive integer. The full row runs from 0 through B_n.",
+          "reviewer": "site-review-Yb3577RL2Km8Y6Jd3MHkh0ymuk4DxMPXz2DenKyHMyI",
+          "scope": "Formula (5) in its original range. Formula (1) supplies definitions. The ordinary sum, moment formulas and individual coefficient conjectures have separate propositions.",
+          "source_statement": "OEIS A391810 revision 39, NAME, the COMMENTS row range, and FORMULA (1) and (5), with authorship independently established by the revision 2 history diff."
+        },
+        "dependencies": "The target imports Mathlib's LaurentSeries, HahnSeries.Summable and Round. A separate independent Lean build checked the proposed solution against frozen Target.lean using full_formula_five at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Natural row and coefficient indices, integer outer indices and powers, Laurent coefficients and 2^n/3 in ℚ, and integer Jacobsthal values and rounding results embedded in ℚ.",
+        "evidence": {
+          "audit_sha256": "2169e1d793adcc00cda6b23b4e142c3ea4a381a4fde20a44c8e28c97961cbc0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ac57ddcb667f5e9bc59c3c6bb71335a092728f1de3a787f879db5331e0a9ecc"
+        },
+        "nonvacuity": "At n=1 the coefficients are (-1, 1), making both equalities 2=2. Each coefficient has finitely many nonzero contributions at every positive row.",
+        "preparer": "site-publication-0d28aae3cb05972e0c2068252c0b81d6391abff6",
+        "reviewer": "site-review-Yb3577RL2Km8Y6Jd3MHkh0ymuk4DxMPXz2DenKyHMyI",
+        "source_sha256": "8febdf3bfedd78d6ac7efacc808a44330e766f08b778eb109c53e0a7d904f988",
+        "target_digest": "678edba00c1cb0762324272930610436c02371ea9e0527c162d3a3f642eb9eb9"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0d28aae3cb05972e0c2068252c0b81d6391abff6",
         "sha256": "8febdf3bfedd78d6ac7efacc808a44330e766f08b778eb109c53e0a7d904f988"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "678edba00c1cb0762324272930610436c02371ea9e0527c162d3a3f642eb9eb9"
     }
   }
