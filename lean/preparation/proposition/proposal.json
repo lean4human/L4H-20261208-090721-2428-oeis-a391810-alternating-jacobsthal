@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, define the signed coefficient $T(n,k)$ for $k\\ge 0$ by",
+      "id": "positive-rows",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad T(n,k)=[x^{-k}]S_n(x).",
+      "id": "bilateral-coefficient",
+      "lean_fragment": "(monomial * (1 - monomial) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=0}^{B_n}-(-1)^k T(n,k)=2\\operatorname{round}\\!\\left(\\frac{2^n}{3}\\right)=2J_n.",
+      "id": "inclusive-alternating-sum",
+      "lean_fragment": "Finset.range (((n + 1) / 2) ^ 2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "half-integers round toward positive infinity.",
+      "id": "nearest-integer",
+      "lean_fragment": "2 * (round ((2 : ℚ) ^ n / 3) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$J_0=0$, $J_1=1$ and $J_{n+2}=J_{n+1}+2J_n$",
+      "id": "jacobsthal-equality",
+      "lean_fragment": "2 * (a391810Jacobsthal n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d28aae3cb05972e0c2068252c0b81d6391abff6",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes both equalities of Hanna's Formula (5) for every positive row of the bilateral Laurent series, with the published inclusive endpoint.",
+      "credit": "Paul D. Hanna added the conjecture in OEIS A391810 revision 2 on 21 December 2025. Revision 39 records the same formula. Haobo Ma and Wenlin Zhang proved it in Theorem 1 of their v4 note, DOI 10.5281/zenodo.23885969. TrureTuring formalized it in full_formula_five.",
+      "motivation": "Evaluate the negative alternating sum of an entire Laurent coefficient row using a familiar integer sequence and an exact nearest-integer formula.",
+      "statement": "For each integer $n\\ge 1$, define the signed coefficient $T(n,k)$ for $k\\ge 0$ by\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\n\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nExpand formally at $x=0$ in $\\mathbb Q((x))$ and sum coefficientwise. Negative integer powers are taken using inverses in that field. Let $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$, and let $J_n=\\mathrm{A001045}(n)$ be the Jacobsthal numbers with $J_0=0$, $J_1=1$ and $J_{n+2}=J_{n+1}+2J_n$. Their ordinary generating function is $x/((1+x)(1-2x))$. For a rational $q$, set $\\operatorname{round}(q)=\\left\\lfloor q+\\frac12\\right\\rfloor$, so half-integers round toward positive infinity.\n\nDo both equalities in the following chain hold for every $n\\ge 1$?\n$$\n\\sum_{k=0}^{B_n}-(-1)^k T(n,k)=2\\operatorname{round}\\!\\left(\\frac{2^n}{3}\\right)=2J_n.\n$$",
+      "title": "Hanna’s OEIS A391810 Formula (5) on alternating Laurent row sums and Jacobsthal numbers"
+    },
+    "zh": {
+      "contribution": "命题形式化 Hanna 公式 (5) 的两个等号，覆盖原双边 Laurent 级数的所有正行指标及原文的完整含端点求和。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版加入这条猜想。第 39 版保留同一公式。Haobo Ma 与 Wenlin Zhang 在第 4 版论文定理 1 给出书面证明，DOI 为 10.5281/zenodo.23885969。TrureTuring 的 full_formula_five 给出形式化证明。",
+      "motivation": "用同下标的 Jacobsthal 数及精确的最近整数公式求出整个 Laurent 系数行的交错和。",
+      "statement": "对每个整数 $n\\ge 1$，用下式定义 $k\\ge 0$ 时的带符号系数 $T(n,k)$：\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\n\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n在 $x=0$ 处按 $\\mathbb Q((x))$ 中的形式 Laurent 展开逐系数求和。负整数幂用该域中的逆元定义。设 $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$，并令 $J_n=\\mathrm{A001045}(n)$ 为 Jacobsthal 数，满足 $J_0=0$、$J_1=1$ 和 $J_{n+2}=J_{n+1}+2J_n$。其普通生成函数为 $x/((1+x)(1-2x))$。对有理数 $q$，令 $\\operatorname{round}(q)=\\left\\lfloor q+\\frac12\\right\\rfloor$，半整数向正无穷方向取整。\n\n对每个 $n\\ge 1$，下式中的两个等号是否都成立？\n$$\n\\sum_{k=0}^{B_n}-(-1)^k T(n,k)=2\\operatorname{round}\\!\\left(\\frac{2^n}{3}\\right)=2J_n.\n$$",
+      "title": "Hanna 的 OEIS A391810 公式 (5)：Laurent 全行交错和与 Jacobsthal 数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090721-2428-oeis-a391810-alternating-jacobsthal",
+  "review_scope": {
+    "boundary_cases": "The row n=1 and indices k=0 and k=B_n are included. Negative outer indices are included and j=-(n+1) supplies the constant term. The arguments 2^n/3 never tie.",
+    "correspondence": {
+      "conclusion": "The negative alternating sum equals both twice the rounded rational value and twice the Jacobsthal number via the two consecutive equalities.",
+      "correspondence": "The target represents positive integer rows as n : ℕ with 1 ≤ n. It computes the literal coefficients with integer outer index and exponent in ℚ((x)), sets the range to B_n+1, and makes the two equalities a conjunction in ℚ.",
+      "definitions": "T(n,k) is the coefficient of x^(-k) of the coefficientwise bilateral Laurent series, B_n is the square of floor((n+1)/2), round acts on rationals, and J is offset-zero A001045.",
+      "hypotheses": "Each row index is a positive integer. The full row runs from 0 through B_n.",
+      "reviewer": "site-review-Yb3577RL2Km8Y6Jd3MHkh0ymuk4DxMPXz2DenKyHMyI",
+      "scope": "Formula (5) in its original range. Formula (1) supplies definitions. The ordinary sum, moment formulas and individual coefficient conjectures have separate propositions.",
+      "source_statement": "OEIS A391810 revision 39, NAME, the COMMENTS row range, and FORMULA (1) and (5), with authorship independently established by the revision 2 history diff."
+    },
+    "dependencies": "The target imports Mathlib's LaurentSeries, HahnSeries.Summable and Round. A separate independent Lean build checked the proposed solution against frozen Target.lean using full_formula_five at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Natural row and coefficient indices, integer outer indices and powers, Laurent coefficients and 2^n/3 in ℚ, and integer Jacobsthal values and rounding results embedded in ℚ.",
+    "nonvacuity": "At n=1 the coefficients are (-1, 1), making both equalities 2=2. Each coefficient has finitely many nonzero contributions at every positive row.",
+    "preparer": "site-publication-0d28aae3cb05972e0c2068252c0b81d6391abff6",
+    "reviewer": "site-review-Yb3577RL2Km8Y6Jd3MHkh0ymuk4DxMPXz2DenKyHMyI",
+    "source_sha256": "8febdf3bfedd78d6ac7efacc808a44330e766f08b778eb109c53e0a7d904f988",
+    "target_digest": "678edba00c1cb0762324272930610436c02371ea9e0527c162d3a3f642eb9eb9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Revision 39, NAME (%N), COMMENTS row-bound line, and FORMULA (%F) (1) and (5). Formula (5) starts “(5) Sum_{k=0..floor((n+1)/2)^2}”.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed Formula (5) in OEIS A391810. Haobo Ma and Wenlin Zhang gave a later written proof of the full formula in Theorem 1 of version 4, exact-version DOI 10.5281/zenodo.23885969. The TrureTuring contributors formalized the full formula in D5.S3.ArithSums.HannaLaurentAlternatingJacobsthal.full_formula_five.",
+    "revision": "0d28aae3cb05972e0c2068252c0b81d6391abff6",
+    "sha256": "8febdf3bfedd78d6ac7efacc808a44330e766f08b778eb109c53e0a7d904f988"
+  },
+  "source_digest": "8febdf3bfedd78d6ac7efacc808a44330e766f08b778eb109c53e0a7d904f988",
+  "sources": {
+    "README.md": {
+      "sha256": "8febdf3bfedd78d6ac7efacc808a44330e766f08b778eb109c53e0a7d904f988"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\nimport Mathlib.Algebra.Order.Round\n\nopen scoped BigOperators\n\n/-- For a positive row index, the coefficient at exponent `-k` of the bilateral Laurent sum. -/\nnoncomputable def a391810Entry (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ,\n    let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n    (monomial * (1 - monomial) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n\n/-- A001045 with offset zero. -/\ndef a391810Jacobsthal : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => a391810Jacobsthal (n + 1) + 2 * a391810Jacobsthal n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∑ k ∈ Finset.range (((n + 1) / 2) ^ 2 + 1),\n      -((-1 : ℚ) ^ k) * a391810Entry n k) =\n      2 * (round ((2 : ℚ) ^ n / 3) : ℚ) ∧\n    2 * (round ((2 : ℚ) ^ n / 3) : ℚ) =\n      2 * (a391810Jacobsthal n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "678edba00c1cb0762324272930610436c02371ea9e0527c162d3a3f642eb9eb9"
+  },
+  "target_id": "proposition"
+}
