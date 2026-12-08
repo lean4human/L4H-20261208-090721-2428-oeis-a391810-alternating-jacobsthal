@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090721-2428-oeis-a391810-alternating-jacobsthal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, define the signed coefficient $T(n,k)$ for $k\\ge 0$ by\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\n\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nExpand formally at $x=0$ in $\\mathbb Q((x))$ and sum coefficientwise. Negative integer powers are taken using inverses in that field. Let $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$, and let $J_n=\\mathrm{A001045}(n)$ be the Jacobsthal numbers with $J_0=0$, $J_1=1$ and $J_{n+2}=J_{n+1}+2J_n$. Their ordinary generating function is $x/((1+x)(1-2x))$. For a rational $q$, set $\\operatorname{round}(q)=\\left\\lfloor q+\\frac12\\right\\rfloor$, so half-integers round toward positive infinity.\n\nDo both equalities in the following chain hold for every $n\\ge 1$?\n$$\n\\sum_{k=0}^{B_n}-(-1)^k T(n,k)=2\\operatorname{round}\\!\\left(\\frac{2^n}{3}\\right)=2J_n.\n$$",
+          "title": "Hanna’s OEIS A391810 Formula (5) on alternating Laurent row sums and Jacobsthal numbers",
+          "value": "The identity evaluates the alternating sum of an entire Laurent row using the Jacobsthal number at the same index and gives its exact nearest-integer expression."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，用下式定义 $k\\ge 0$ 时的带符号系数 $T(n,k)$：\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z} x^j(1-x^j)^{n+j},\n\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n在 $x=0$ 处按 $\\mathbb Q((x))$ 中的形式 Laurent 展开逐系数求和。负整数幂用该域中的逆元定义。设 $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$，并令 $J_n=\\mathrm{A001045}(n)$ 为 Jacobsthal 数，满足 $J_0=0$、$J_1=1$ 和 $J_{n+2}=J_{n+1}+2J_n$。其普通生成函数为 $x/((1+x)(1-2x))$。对有理数 $q$，令 $\\operatorname{round}(q)=\\left\\lfloor q+\\frac12\\right\\rfloor$，半整数向正无穷方向取整。\n\n对每个 $n\\ge 1$，下式中的两个等号是否都成立？\n$$\n\\sum_{k=0}^{B_n}-(-1)^k T(n,k)=2\\operatorname{round}\\!\\left(\\frac{2^n}{3}\\right)=2J_n.\n$$",
+          "title": "Hanna 的 OEIS A391810 公式 (5)：Laurent 全行交错和与 Jacobsthal 数",
+          "value": "这一恒等式以同下标的 Jacobsthal 数求出整个 Laurent 系数行的交错和，并给出精确的最近整数表达式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Revision 39, NAME (%N), COMMENTS row-bound line, and FORMULA (%F) (1) and (5). Formula (5) starts “(5) Sum_{k=0..floor((n+1)/2)^2}”.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed Formula (5) in OEIS A391810. Haobo Ma and Wenlin Zhang gave a later written proof of the full formula in Theorem 1 of version 4, exact-version DOI 10.5281/zenodo.23885969. The TrureTuring contributors formalized the full formula in D5.S3.ArithSums.HannaLaurentAlternatingJacobsthal.full_formula_five.",
+        "revision": "0d28aae3cb05972e0c2068252c0b81d6391abff6",
+        "sha256": "8febdf3bfedd78d6ac7efacc808a44330e766f08b778eb109c53e0a7d904f988"
+      },
+      "state": "preparing",
+      "target_digest": "678edba00c1cb0762324272930610436c02371ea9e0527c162d3a3f642eb9eb9"
+    }
+  }
 }
